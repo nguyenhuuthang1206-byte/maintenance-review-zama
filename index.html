@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102b28">
+  <title>Maintenance Review</title>
+  <script type="module" crossorigin src="./assets/index-ZyrRGzqi.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BR6IXCWJ.css">
+</head>
+<body>
+<header>
+  <div class="shell bar">
+    <a href="./" class="brand">Maintenance<span>Review</span></a>
+    <button id="connect" type="button">Connect testnet wallet</button>
+  </div>
+</header>
+<main class="shell">
+  <section class="hero">
+    <div><p class="tag">PROCUREMENT · BNB TESTNET</p><h1>Review the quote.<br>Keep the limit private.</h1></div>
+    <p>Facilities teams can compare a repair quote against an internal budget without publishing either amount. The reviewer sees the result. The supplier sees only their own quote.</p>
+  </section>
+  <p id="status" class="notice" role="status" aria-live="polite"></p>
+  <section class="panel" id="preview">
+    <h2>Try a sample review</h2>
+    <p>This sample uses fictional amounts in your browser. Connect to a deployed testnet contract to use Zama FHE.</p>
+    <label for="sample">Supplier quote</label>
+    <select id="sample">
+      <option value="850">$850</option><option value="1000">$1,000</option><option value="1250">$1,250</option>
+    </select>
+    <p id="sample-result" class="result" aria-live="polite"></p>
+  </section>
+  <div class="grid" id="live" hidden>
+    <section class="panel">
+      <h2>1. Open a ticket</h2>
+      <p>The reviewer enters the supplier address and a private limit.</p>
+      <form id="open-ticket">
+        <label for="supplier">Supplier wallet address</label>
+        <input id="supplier" placeholder="0x…" required>
+        <label for="limit">Budget limit in USD</label>
+        <input id="limit" inputmode="decimal" placeholder="1000.00" required>
+        <button type="submit">Encrypt limit and open</button>
+      </form>
+    </section>
+    <section class="panel">
+      <h2>2. Send a quote</h2>
+      <p>The assigned supplier submits one encrypted quote per ticket.</p>
+      <form id="submit-quote">
+        <label for="quote-id">Ticket ID</label>
+        <input id="quote-id" inputmode="numeric" required>
+        <label for="quote">Quote in USD</label>
+        <input id="quote" inputmode="decimal" placeholder="850.00" required>
+        <button type="submit">Encrypt and submit</button>
+      </form>
+    </section>
+    <section class="panel">
+      <h2>3. Review privately</h2>
+      <p>Anyone can load the public status. Only authorized wallets can decrypt values.</p>
+      <form id="load-review">
+        <label for="review-id">Ticket ID</label>
+        <input id="review-id" inputmode="numeric" required>
+        <div class="actions"><button type="submit">Load status</button><button id="decrypt" type="button">Decrypt permitted values</button><button id="close" type="button">Close review</button></div>
+      </form>
+      <output id="review-result" aria-live="polite"></output>
+    </section>
+  </div>
+  <section class="panel proof" aria-labelledby="proof-title">
+    <h2 id="proof-title">Verify the testnet run</h2>
+    <p>Two tickets used the same fictional $1,000 limit. The numbers below come from a recorded test. The explorer shows each transaction and its encrypted data.</p>
+    <div class="case-grid">
+      <article><h3>Ticket 1 · $850</h3><p>Within budget</p><a href="https://testnet.bscscan.com/tx/0x35ff0654ec4fd95a5eae659be2955d6479fa4080f410c8bfb6e8086fbaecc2e8">View encrypted quote receipt</a></article>
+      <article><h3>Ticket 2 · $1,250</h3><p>Above budget</p><a href="https://testnet.bscscan.com/tx/0x60324993c60365e62a66914205cb2fb6347389f047208665368624c41da45960">View encrypted quote receipt</a></article>
+    </div>
+    <p class="proof-foot">The reviewer decrypted all fields. The supplier only decrypted its own quote. A third wallet was denied. <a href="https://testnet.bscscan.com/address/0x938e7d75217c22581bee93b970a42d12bc02cf7b">View deployed contract</a></p>
+  </section>
+  <details><summary>What is public on-chain?</summary><p>Ticket IDs, wallet addresses, status and transaction history are public. Numeric values and the comparison are encrypted. This demo screens quotes and does not transfer funds.</p></details>
+</main>
+</body>
+</html>
