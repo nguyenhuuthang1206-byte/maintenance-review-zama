@@ -36,3 +36,7 @@ Review closure changes status only. It does not publish the comparison, trigger 
 ## Source
 
 The scaffold comes from the [Zama FHEVM Hardhat template](https://github.com/zama-ai/fhevm-hardhat-template), upstream revision 6243e615c4d7a82b1ef55c7b6d08bec065902778. It uses the official FHEVM Solidity library and SDK. The maintenance workflow, contract, screen and tests are specific to this project.
+
+Live website: https://nguyenhuuthang1206-byte.github.io/maintenance-review-zama/
+
+Demo video: https://nguyenhuuthang1206-byte.github.io/maintenance-review-zama/demo.mp4

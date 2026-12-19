@@ -1,6 +1,6 @@
 # Zama track preparation
 
-Status: BSC testnet deployment and two encrypted quote scenarios verified. Live website publication, video recording and entry pending. Spend: $0. No registration or KYC performed.
+Status: BSC testnet deployment and two encrypted quote scenarios verified. Website and video public. HackQuest entry pending. Spend: $0. No registration or KYC performed.
 
 ## Rules and schedule (Vietnam time)
 
@@ -28,8 +28,8 @@ Zama advertises 10,000 cUSDT for up to five winners, with a separate bonus for p
 - [ ] Confirm no mandatory KYC for this prize under the user's condition; verify award network/claim route.
 - [x] Fund a dedicated reviewer and supplier test wallet with free tBNB.
 - [x] Deploy on testnet and record both demo cases and ACL checks. See TESTNET_EVIDENCE.md.
-- [ ] Publish source with upstream attribution, live website and signed-off documentation.
-- [ ] Record a video of up to 3 minutes. 0:00–0:25 problem; 0:25–1:50 live reviewer/supplier flow; 1:50–2:30 denied access and explorer; 2:30–2:55 limitations and reproducibility.
+- [x] Publish source with upstream attribution, live website and documentation.
+- [x] Record the 86-second video with walkthrough, testnet evidence links and a summary of access checks.
 - [ ] Add codebase, site, required X introduction, and video to HackQuest. Confirm the recorded entry.
 
 ## Faucet checks on 19 Dec 2026
@@ -38,3 +38,20 @@ Zama advertises 10,000 cUSDT for up to five winners, with a separate bonus for p
 - Reviewer and supplier development wallets created locally for BSC testnet. Keys are encrypted under the current Windows account and stored outside the repository. Existing account or company wallets were not used.
 
 Zama support email sent (19 Dec) to confirm no mandatory identity verification for a Vietnam resident and the chain used for cUSDT. Waiting for response before entering.
+
+## Competition links and form text
+
+- Live website: https://nguyenhuuthang1206-byte.github.io/maintenance-review-zama/
+- Codebase: https://github.com/nguyenhuuthang1206-byte/maintenance-review-zama
+- Demo video: https://nguyenhuuthang1206-byte.github.io/maintenance-review-zama/demo.mp4
+- Track: Zama — Confidential Onchain Finance.
+- Title: Maintenance Review
+- Tagline: Compare encrypted maintenance quotes with an internal spending limit.
+- Description: Facilities teams can assign a repair ticket to a supplier and receive one encrypted quote. Zama FHE compares it with a private limit on BNB Smart Chain testnet. The reviewer can decrypt the limit, quote and result. The supplier can decrypt only their own quote. Public receipts support two scenarios and an independent wallet was denied access to the quote. The website provides a no-wallet walkthrough and a testnet wallet interface.
+- Evidence: https://github.com/nguyenhuuthang1206-byte/maintenance-review-zama/blob/main/TESTNET_EVIDENCE.md
+- Reproduction: GitHub README. Reference video uses real browser captures, a separately verified testnet record and local synthetic narration.
+- Publication status: website, source and demo video are public. HackQuest entry and X introduction await confirmation that a Vietnam resident can receive the prize without mandatory identity verification.
+
+### X draft (pending publication)
+
+Maintenance Review screens repair quotes without publishing the budget. Zama FHE compares encrypted values on BNB Smart Chain testnet. Try the walkthrough and inspect two real testnet receipts: https://nguyenhuuthang1206-byte.github.io/maintenance-review-zama/ @zama @BNBCHAIN #ZamaDeveloperProgram
