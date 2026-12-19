@@ -23,3 +23,7 @@ tmp
 coverage.json
 pnpm-lock.yaml
 yarn.lock
+
+# Local build checks and runtime configuration
+.local/
+web/.env.local

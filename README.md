@@ -1,85 +1,38 @@
-# FHEVM Hardhat template
+# Maintenance Review
 
-Hardhat 3 template for building confidential smart contracts with [FHEVM](https://docs.zama.org/protocol). Uses Viem,
-`node:test`, Ignition, and [`@fhevm/hardhat-plugin-v3`](https://www.npmjs.com/package/@fhevm/hardhat-plugin-v3).
+Maintenance Review screens repair quotes against an internal spending limit. A facilities reviewer creates a ticket for a named supplier wallet. The supplier submits its price once. BNB Smart Chain runs the Zama encrypted comparison. The reviewer can decrypt the limit, the quote and the result; the supplier can decrypt its own quote.
 
-Docs: [FHEVM Hardhat guide](https://docs.zama.org/protocol/solidity-guides/hardhat/overview).
+## Try locally
 
-## Requirements
+Requires Node.js 22.23.4+ and npm 10+.
 
-- Node.js 22.23.4 or later
-
-## Install and test
-
-```bash
-npm install
-npm run compile
+```sh
+npm ci
+npm run build:ts
 npm test
+npm run web:dev
 ```
 
-## Local node
+The sample web view uses fictional data. It runs without a wallet and demonstrates the review outcome in the browser. Automated contract tests execute using the official Hardhat FHEVM simulation. Both modes are development evidence.
 
-Start the node:
+## BNB Smart Chain testnet
 
-```bash
-npm run chain
-```
+1. Use a separate testnet wallet for the reviewer and one for the supplier. Obtain tBNB through an official testnet faucet. Set BSC_TESTNET_PRIVATE_KEY via Hardhat configuration for the reviewer. Keep wallet secrets outside this repository.
+2. Run `npm run deploy:bsc-testnet`. Set `VITE_REVIEW_CONTRACT` to the deployed contract address at build time. Run `npm run web:build` and serve or publish the generated `dist` directory.
+3. In the reviewer wallet, open a ticket for the supplier with a $1,000 limit. In the supplier wallet submit a quote of $850 or $1,250. In the reviewer wallet, load the ticket and decrypt the result. Repeat with a new ticket to show the other outcome.
+4. With the supplier wallet, decrypt the quote. Verify that the reviewer-only fields are unavailable. Switch to an unassigned wallet and verify that the interface refuses decryption. Capture the transaction links for both roles and the review. Close the ticket with the reviewer wallet.
 
-In a second terminal, deploy `FHECounter`:
+## What is exposed
 
-```bash
-npm run deploy:localhost
-```
+| Field | Access |
+| --- | --- |
+| Ticket ID, supplier address, lifecycle, public transaction metadata | Public |
+| Budget limit | Reviewer |
+| Quote | Supplier and reviewer |
+| Encrypted comparison result | Reviewer |
 
-## Tasks
+Review closure changes status only. It does not publish the comparison, trigger settlement, or revoke prior access to data already shared with the authorized role. This prototype supports one supplier quote per ticket to limit repeated probing. No production identities or maintenance records are needed.
 
-Replace `<ADDRESS>` with the address printed by `deploy:localhost` (`FHECounterModule#FHECounter - 0x…`).
+## Source
 
-```bash
-npx hardhat --network localhost counter increment <ADDRESS> 2
-npx hardhat --network localhost counter decrement <ADDRESS> 1
-npx hardhat --network localhost counter decrypt-count <ADDRESS>
-npx hardhat --network localhost accounts
-```
-
-## Deploy to a public network
-
-`FHECounter` inherits `ZamaMultiChainConfig`, so it can be deployed to any
-[supported FHEVM network](https://docs.zama.org/protocol/solidity-guides/confidential-smart-contracts/configure) without
-changing the contract.
-
-Sepolia is pre-configured in `hardhat.config.ts`. Store your credentials in the Hardhat keystore:
-
-```bash
-npx hardhat keystore set SEPOLIA_RPC_URL
-npx hardhat keystore set SEPOLIA_PRIVATE_KEY
-npx hardhat keystore set ETHERSCAN_API_KEY
-```
-
-Deploy and verify:
-
-```bash
-npm run deploy:sepolia
-npm run verify:sepolia -- <ADDRESS>
-```
-
-To deploy to another supported network, add a network entry to `hardhat.config.ts` and run
-`npx hardhat ignition deploy --network <NETWORK> ignition/modules/FHECounter.ts`.
-
-> The plugin's encryption and decryption work on development networks only: in-process Hardhat, `hardhat node`, and
-> anvil.
-
-## Scripts
-
-| Script                  | Description                        |
-| ----------------------- | ---------------------------------- |
-| `npm run compile`       | Compile contracts                  |
-| `npm test`              | Run tests                          |
-| `npm run test:coverage` | Run tests with coverage            |
-| `npm run lint`          | Run ESLint and Prettier checks     |
-| `npm run build:ts`      | Type-check TypeScript              |
-| `npm run clean`         | Remove build and deployment output |
-
-## License
-
-[BSD-3-Clause-Clear](LICENSE)
+The scaffold comes from the [Zama FHEVM Hardhat template](https://github.com/zama-ai/fhevm-hardhat-template), upstream revision 6243e615c4d7a82b1ef55c7b6d08bec065902778. It uses the official FHEVM Solidity library and SDK. The maintenance workflow, contract, screen and tests are specific to this project.
