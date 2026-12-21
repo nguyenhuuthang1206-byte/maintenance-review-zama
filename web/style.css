@@ -11,8 +11,55 @@ header button{background:#b8da93;color:#102b28;border-color:#b8da93}.actions{dis
 :focus-visible{outline:3px solid #387e72;outline-offset:3px}
 @media(max-width:640px){.hero,.grid{grid-template-columns:1fr}.bar button{font-size:.83rem}.grid>.panel:last-child{grid-column:auto}}
 
-.proof{margin-top:1rem}.case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
-.case-grid article{background:#f2f6ed;padding:.85rem 1rem;border-radius:12px}
-.case-grid h3{margin:0 0 .3rem;font-size:1.05rem}.case-grid a,.proof-foot a{color:#1e5c52}
-.proof-foot{margin:.8rem 0 0}
-@media(max-width:640px){.case-grid{grid-template-columns:1fr}}
+:root {
+  --canvas: #edf1eb;
+  --surface: #f8faf6;
+  --raised: #eef5ee;
+  --ink: #17302c;
+  --muted: #465d55;
+  --accent: #185343;
+  --line: #cad8ce;
+  background: var(--canvas);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+header { background: #12342d; }
+.bar { min-height: 62px; }
+header button { background: #e5f3eb; color: #12342d; border-color: #e5f3eb; }
+.brand span { color: #e5f3eb; }
+.hero { display: block; padding: clamp(1.35rem, 4vw, 2.6rem) 0 1rem; }
+.hero h1 { font-size: clamp(2rem, 4vw, 3.4rem); margin-bottom: .35rem; }
+.hero p, .proof-main > p:not(.tag), .proof-foot { color: var(--muted); }
+.panel, details { background: var(--surface); border-color: var(--line); }
+.proof {
+  margin: 0 0 1rem;
+  padding: clamp(1rem, 3vw, 1.85rem);
+  display: grid;
+  grid-template-columns: minmax(0, 65fr) minmax(0, 35fr);
+  align-items: center;
+  gap: 1rem;
+}
+.proof h2 { font-size: clamp(1.65rem, 3.6vw, 2.7rem); line-height: 1.12; }
+.proof .tag { color: var(--accent); margin-bottom: .45rem; }
+.proof button { background: var(--accent); border-color: var(--accent); }
+.proof-foot { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: .8rem; margin: 0; }
+.receipt-list { margin: 0; list-style: none; padding: .5rem .9rem; border: 1px solid var(--line); border-radius: 10px; background: var(--raised); }
+.receipt-list li + li { border-top: 1px solid var(--line); }
+.receipt-list a { display: block; padding: .65rem 0; }
+a, .proof-foot a { color: var(--accent); }
+#verify-run { transition: transform 160ms cubic-bezier(.22, 1, .36, 1); }
+#verify-run:hover:not(:disabled) { transform: translateY(-2px); }
+#verify-run:active:not(:disabled) { transform: scale(.98); }
+#verification { min-height: 1.6em; margin: .5rem 0 0; font-weight: 650; }
+#status { color: #374f44; }
+dl { display: grid; gap: .5rem; }
+dl div { display: grid; grid-template-columns: 6rem 1fr; gap: .5rem; }
+dt { font-weight: 700; }
+dd { margin: 0; }
+@media (max-width: 640px) {
+  .proof { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #verify-run { transition: none; }
+  #verify-run:is(:hover, :active) { transform: none; }
+}

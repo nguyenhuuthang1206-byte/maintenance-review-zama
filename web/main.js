@@ -37,3 +37,20 @@ byId('connect').addEventListener('click', async () => {
     pending = false;
   }
 });
+
+const verifyButton = byId('verify-run');
+const verification = byId('verification');
+
+verifyButton.addEventListener('click', async () => {
+  verifyButton.disabled = true;
+  verification.textContent = 'Checking BNB Smart Chain testnet receipts…';
+  try {
+    const { verifyPublishedRun } = await import('./evidence.js');
+    await verifyPublishedRun(byId('deployment'), [...document.querySelectorAll('[data-ticket]')]);
+    verification.textContent = 'Verified 3 receipts on chain 97.';
+  } catch {
+    verification.textContent = 'Could not verify all receipts. Check the explorer links or retry.';
+  } finally {
+    verifyButton.disabled = false;
+  }
+});

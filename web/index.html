@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#102b28">
   <title>Maintenance Review</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <script type="module" src="./main.js"></script>
 </head>
 <body>
@@ -16,13 +17,28 @@
 </header>
 <main class="shell">
   <section class="hero">
-    <div><p class="tag">PROCUREMENT · BNB TESTNET</p><h1>Review the quote.<br>Keep the limit private.</h1></div>
-    <p>Facilities teams can compare a repair quote against an internal budget without publishing either amount. The reviewer sees the result. The supplier sees only their own quote.</p>
+    <h1>Private quote review</h1>
+    <p>Screen repair quotes without exposing the spending limit.</p>
   </section>
-  <p id="status" class="notice" role="status" aria-live="polite"></p>
+  <section class="panel proof" aria-labelledby="proof-title">
+    <div class="proof-main">
+      <p class="tag">BNB SMART CHAIN TESTNET</p>
+      <h2 id="proof-title">Verify the testnet run</h2>
+      <p>Check the deployment and two quote receipts. No wallet required.</p>
+      <button id="verify-run" type="button">Check public receipts</button>
+      <p id="verification" role="status"></p>
+    </div>
+    <ul class="receipt-list" aria-label="Public receipts in the block explorer">
+      <li><a id="deployment" href="https://testnet.bscscan.com/tx/0x28d192ed6ba2b01e9804ed65bb3dfac23e1ef88633b370079aa613273b20634f">Contract deployment</a></li>
+      <li><a data-ticket="1" href="https://testnet.bscscan.com/tx/0x35ff0654ec4fd95a5eae659be2955d6479fa4080f410c8bfb6e8086fbaecc2e8">Ticket 1 · Encrypted quote</a></li>
+      <li><a data-ticket="2" href="https://testnet.bscscan.com/tx/0x60324993c60365e62a66914205cb2fb6347389f047208665368624c41da45960">Ticket 2 · Encrypted quote</a></li>
+    </ul>
+    <p class="proof-foot">Receipts confirm on-chain actions. Quote amounts and budget results are private. <a href="./demo.mp4">Watch the 3-minute walkthrough</a>.</p>
+  </section>
+  <p id="status" class="notice" role="status"></p>
   <section class="panel" id="preview">
     <h2>Try a sample review</h2>
-    <p>This sample uses fictional amounts in your browser. Connect to a deployed testnet contract to use Zama FHE.</p>
+    <p>Browser simulation with fictional data. Sample budget: $1,000.</p>
     <label for="sample">Supplier quote</label>
     <select id="sample">
       <option value="850">$850</option><option value="1000">$1,000</option><option value="1250">$1,250</option>
@@ -63,17 +79,14 @@
       <output id="review-result" aria-live="polite"></output>
     </section>
   </div>
-  <section class="panel proof" aria-labelledby="proof-title">
-    <h2 id="proof-title">Verify the testnet run</h2>
-    <p><a href="./demo.mp4">Watch the 86-second demo</a></p>
-    <p>Two tickets used the same fictional $1,000 limit. The numbers below come from a recorded test. The explorer shows each transaction and its encrypted data.</p>
-    <div class="case-grid">
-      <article><h3>Ticket 1 · $850</h3><p>Within budget</p><a href="https://testnet.bscscan.com/tx/0x35ff0654ec4fd95a5eae659be2955d6479fa4080f410c8bfb6e8086fbaecc2e8">View encrypted quote receipt</a></article>
-      <article><h3>Ticket 2 · $1,250</h3><p>Above budget</p><a href="https://testnet.bscscan.com/tx/0x60324993c60365e62a66914205cb2fb6347389f047208665368624c41da45960">View encrypted quote receipt</a></article>
-    </div>
-    <p class="proof-foot">The reviewer decrypted all fields. The supplier only decrypted its own quote. A third wallet was denied. <a href="https://testnet.bscscan.com/address/0x938e7d75217c22581bee93b970a42d12bc02cf7b">View deployed contract</a></p>
-  </section>
-  <details><summary>What is public on-chain?</summary><p>Ticket IDs, wallet addresses, status and transaction history are public. Numeric values and the comparison are encrypted. This demo screens quotes and does not transfer funds.</p></details>
+  <details><summary>Who can see each field?</summary>
+    <dl>
+      <div><dt>Anyone</dt><dd>Ticket IDs, wallet addresses, status and transaction history</dd></div>
+      <div><dt>Supplier</dt><dd>Their own quote</dd></div>
+      <div><dt>Reviewer</dt><dd>Limit, quote and comparison result</dd></div>
+    </dl>
+    <p>Closing a ticket preserves existing access. Review screens quotes without moving funds.</p>
+  </details>
 </main>
 </body>
 </html>

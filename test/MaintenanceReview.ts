@@ -37,7 +37,7 @@ void describe('MaintenanceReview', async () => {
     [100_000, true],
     [125_000, false],
   ] as const) {
-    void it(`compares ${quote} to a private 100000-cent limit`, async () => {
+    void it(`compares ${String(quote)} to a private 100000-cent limit`, async () => {
       const { contract } = await quoted(quote);
       const [, phase, , , decision] = await contract.read.readTicket([1n]);
       assert.equal(phase, 2);

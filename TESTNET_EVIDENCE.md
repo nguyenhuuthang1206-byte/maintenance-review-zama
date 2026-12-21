@@ -1,6 +1,6 @@
 # Maintenance Review · BSC Testnet Evidence
 
-Chain ID: 97. Verified deployment and six successful transaction receipts.
+Chain ID: 97. The links below cover deployment, two ticket opens and two quote submissions. The web checker validates the deployment and both quote events through the public RPC.
 All quote and budget amounts below are synthetic.
 Total gas cost: 0.0003027227 tBNB. Fiat expenditure: USD 0.
 

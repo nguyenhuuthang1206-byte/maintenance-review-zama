@@ -2,6 +2,12 @@
 
 Maintenance Review screens repair quotes against an internal spending limit. A facilities reviewer creates a ticket for a named supplier wallet. The supplier submits its price once. BNB Smart Chain runs the Zama encrypted comparison. The reviewer can decrypt the limit, the quote and the result; the supplier can decrypt its own quote.
 
+## Verify the published run
+
+Open the [live app](https://nguyenhuuthang1206-byte.github.io/maintenance-review-zama/) and select **Check public receipts**. The checker reads BNB Smart Chain testnet and verifies the deployment and both quote events. It needs no wallet or signature. If the RPC is unavailable, use the three explorer links in the app.
+
+The receipts confirm deployment and submission of encrypted quotes. The [testnet evidence](TESTNET_EVIDENCE.md) separately describes the historical role and decryption checks. The browser sample is a simulation with fictional amounts.
+
 ## Try locally
 
 Requires Node.js 22.23.4+ and npm 10+.
@@ -10,10 +16,13 @@ Requires Node.js 22.23.4+ and npm 10+.
 npm ci
 npm run build:ts
 npm test
+npm run web:build
 npm run web:dev
 ```
 
 The sample web view uses fictional data. It runs without a wallet and demonstrates the review outcome in the browser. Automated contract tests execute using the official Hardhat FHEVM simulation. Both modes are development evidence.
+
+For the local sample, open the URL printed by Vite. Use $850, $1,000 and $1,250 to check below, equal to and above the fictional $1,000 limit. The public receipt checker remains read-only even in the local build. The historical decryption run is not repeated by this checker.
 
 ## BNB Smart Chain testnet
 
@@ -24,12 +33,12 @@ The sample web view uses fictional data. It runs without a wallet and demonstrat
 
 ## What is exposed
 
-| Field | Access |
-| --- | --- |
-| Ticket ID, supplier address, lifecycle, public transaction metadata | Public |
-| Budget limit | Reviewer |
-| Quote | Supplier and reviewer |
-| Encrypted comparison result | Reviewer |
+| Field                                                               | Access                |
+| ------------------------------------------------------------------- | --------------------- |
+| Ticket ID, supplier address, lifecycle, public transaction metadata | Public                |
+| Budget limit                                                        | Reviewer              |
+| Quote                                                               | Supplier and reviewer |
+| Encrypted comparison result                                         | Reviewer              |
 
 Review closure changes status only. It does not publish the comparison, trigger settlement, or revoke prior access to data already shared with the authorized role. This prototype supports one supplier quote per ticket to limit repeated probing. No production identities or maintenance records are needed.
 
@@ -39,4 +48,4 @@ The scaffold comes from the [Zama FHEVM Hardhat template](https://github.com/zam
 
 Live website: https://nguyenhuuthang1206-byte.github.io/maintenance-review-zama/
 
-Demo video: https://nguyenhuuthang1206-byte.github.io/maintenance-review-zama/demo.mp4
+[Three-minute walkthrough](https://nguyenhuuthang1206-byte.github.io/maintenance-review-zama/demo.mp4)
