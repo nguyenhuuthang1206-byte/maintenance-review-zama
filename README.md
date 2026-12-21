@@ -4,9 +4,25 @@ Maintenance Review screens repair quotes against an internal spending limit. A f
 
 ## Verify the published run
 
-Open the [live app](https://nguyenhuuthang1206-byte.github.io/maintenance-review-zama/) and select **Check public receipts**. The checker reads BNB Smart Chain testnet and verifies the deployment and both quote events. It needs no wallet or signature. If the RPC is unavailable, use the three explorer links in the app.
+1. Open the [sample review](https://nguyenhuuthang1206-byte.github.io/maintenance-review-zama/#preview).
+   With a fictional $1,000 limit, try $850, $1,000 and $1,250. The first two
+   should show **within budget**, and the third should show **above budget**.
+   This check is a browser simulation and uses no wallet.
+2. Select **Check public receipts** on the same page. Expect
+   **Verified 3 receipts on chain 97.** If the RPC is unavailable, open the
+   explorer links labelled Contract deployment, Ticket 1 and Ticket 2.
+3. Review the [recorded testnet evidence](TESTNET_EVIDENCE.md) and the
+   [three-minute video](https://nguyenhuuthang1206-byte.github.io/maintenance-review-zama/demo.mp4).
+   The historical testnet run covered the $850 and $1,250 cases. The reviewer
+   read the limit, quote and verdict. The supplier read its own quote only,
+   and an unassigned wallet was denied access to the quote.
 
-The receipts confirm deployment and submission of encrypted quotes. The [testnet evidence](TESTNET_EVIDENCE.md) separately describes the historical role and decryption checks. The browser sample is a simulation with fictional amounts.
+The public receipts establish deployment and quote submission. They do not
+reveal the quote, budget or verdict, or rerun the historical decryption checks.
+The $1,000 boundary case is in the browser sample and local contract tests;
+it has no separate public testnet receipt. This is a testnet prototype without
+settlement. Before production, test recovery from wallet changes and
+interrupted transactions with pilot users.
 
 ## Try locally
 
