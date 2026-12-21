@@ -14,6 +14,7 @@ Requires Node.js 22.23.4+ and npm 10+.
 
 ```sh
 npm ci
+npm run compile
 npm run build:ts
 npm test
 npm run web:build
@@ -21,6 +22,8 @@ npm run web:dev
 ```
 
 The sample web view uses fictional data. It runs without a wallet and demonstrates the review outcome in the browser. Automated contract tests execute using the official Hardhat FHEVM simulation. Both modes are development evidence.
+
+Compilation generates the contract types used by the TypeScript check.
 
 For the local sample, open the URL printed by Vite. Use $850, $1,000 and $1,250 to check below, equal to and above the fictional $1,000 limit. The public receipt checker remains read-only even in the local build. The historical decryption run is not repeated by this checker.
 
