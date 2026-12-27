@@ -24,6 +24,10 @@ it has no separate public testnet receipt. This is a testnet prototype without
 settlement. Before production, test recovery from wallet changes and
 interrupted transactions with pilot users.
 
+### Verify all five receipts from a clone
+
+After `npm ci`, run `node scripts/check-public-run.mjs`. This read-only check verifies the deployment, both ticket opens, both encrypted quote events, and whether each quote came from its assigned supplier. It requires public testnet RPC access and no wallet. It cannot verify the amounts or the comparison result.
+
 ## Try locally
 
 Requires Node.js 22.23.4+ and npm 10+.
