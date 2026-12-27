@@ -11,8 +11,8 @@ Maintenance Review screens repair quotes against an internal spending limit. A f
 2. Select **Check public receipts** on the same page. Expect
    **Verified 3 receipts on chain 97.** If the RPC is unavailable, open the
    explorer links labelled Contract deployment, Ticket 1 and Ticket 2.
-3. Review the [recorded testnet evidence](TESTNET_EVIDENCE.md) and the
-   [three-minute video](https://nguyenhuuthang1206-byte.github.io/maintenance-review-zama/demo.mp4).
+3. Watch the [1:53 judging walkthrough](https://nguyenhuuthang1206-byte.github.io/maintenance-review-zama/review-demo.mp4) and review the [recorded testnet evidence](TESTNET_EVIDENCE.md). The [full three-minute walkthrough](https://nguyenhuuthang1206-byte.github.io/maintenance-review-zama/demo.mp4) is also available.
+
    The historical testnet run covered the $850 and $1,250 cases. The reviewer
    read the limit, quote and verdict. The supplier read its own quote only,
    and an unassigned wallet was denied access to the quote.
@@ -65,10 +65,15 @@ For the local sample, open the URL printed by Vite. Use $850, $1,000 and $1,250 
 
 Review closure changes status only. It does not publish the comparison, trigger settlement, or revoke prior access to data already shared with the authorized role. This prototype supports one supplier quote per ticket to limit repeated probing. No production identities or maintenance records are needed.
 
+## Verification milestones
+
+- **21 Dec 2026** — Published the reviewer walkthrough with the public receipt check, simulated browser preview, and role boundaries.
+- **27 Dec 2026** — Published the five-receipt verifier and short walkthrough. Contract regression tests reject an outsider quote, a wallet-bound proof used by a different wallet, and repeated submission.
+
 ## Source
 
 The scaffold comes from the [Zama FHEVM Hardhat template](https://github.com/zama-ai/fhevm-hardhat-template), upstream revision 6243e615c4d7a82b1ef55c7b6d08bec065902778. It uses the official FHEVM Solidity library and SDK. The maintenance workflow, contract, screen and tests are specific to this project.
 
 Live website: https://nguyenhuuthang1206-byte.github.io/maintenance-review-zama/
 
-[Three-minute walkthrough](https://nguyenhuuthang1206-byte.github.io/maintenance-review-zama/demo.mp4)
+[1:53 judging walkthrough](https://nguyenhuuthang1206-byte.github.io/maintenance-review-zama/review-demo.mp4)
